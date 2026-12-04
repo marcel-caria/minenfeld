@@ -3,7 +3,7 @@
   "short_name": "Minenfeld",
   "description": "Ein Minenräum-Spiel für das Handy: mit einem Finger spielbar.",
   "start_url": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#eceef1",
   "theme_color": "#eceef1",
