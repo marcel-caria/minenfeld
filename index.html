@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .sheet h2 output{font-weight:400;font-variant-numeric:tabular-nums}
 .sheet h2+*{margin-bottom:12px}
 #size{width:100%;height:32px;accent-color:var(--ink)}
-.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border:0;padding:0;margin:0}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;padding:0;margin:0}
 .levels label{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700}
 .levels label small{font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .levels input{margin:0;accent-color:var(--ink);width:18px;height:18px}
@@ -106,8 +106,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 
 <script>
 {
-// difficulty 1 to 5 sets the share of mines, from easy to very hard
-const DENSITY=[0.10,0.13,0.16,0.19,0.22],GAP=4,BORDER=2,BAR=28;
+// difficulty 1 to 3 sets the share of mines, close to the beginner, intermediate and expert levels of the classic game
+const DENSITY=[0.13,0.16,0.21],GAP=4,BORDER=2,BAR=28;
 const $=id=>document.getElementById(id);
 const board=$('board'),wrap=$('wrap'),stack=$('stack'),sizeEl=$('size');
 let S=null,flagMode=false,cells=[],t0=0;
@@ -115,7 +115,7 @@ let S=null,flagMode=false,cells=[],t0=0;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const bestTimes=()=>store.get('minenfeld.bestsec')||{};
 let cellSize=store.get('minenfeld.cell')||36;
-let level=store.get('minenfeld.level')||3;
+let level=store.get('minenfeld.difficulty')||2;
 
 // the window decides how many cells fit at the chosen cell size
 function room(){
@@ -385,7 +385,7 @@ sizeEl.addEventListener('input',()=>{
   if(S.status!=='play')newGame();
 });
 $('levels').addEventListener('change',e=>{
-  level=+e.target.value;store.set('minenfeld.level',level);
+  level=+e.target.value;store.set('minenfeld.difficulty',level);
   sizeInfo();
   if(S.status!=='play')newGame();
 });
