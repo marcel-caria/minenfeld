@@ -7,6 +7,7 @@
 <title>Minenfeld</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* VOICE a tool for fast players: nothing but the field, the count and the clock
    IDEA a printed grid on squared paper
@@ -38,11 +39,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .ic[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #mode[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .board{--b:max(2px,calc(var(--s)*.1));display:grid;gap:1px;background:var(--grid);border:1px solid var(--grid);touch-action:none}
-.cell{width:var(--s);height:var(--s);border:0;border-radius:0;padding:0;background:var(--closed);box-shadow:inset var(--b) var(--b) 0 var(--hi),inset calc(-1*var(--b)) calc(-1*var(--b)) 0 var(--lo);display:grid;place-items:center;font-family:'Minenfeld Ziffern',system-ui,sans-serif;font-weight:900;font-size:calc(var(--s)*.88);line-height:1}
-.cell.o{background:var(--open);box-shadow:none}
+.cell{width:var(--s);height:var(--s);border:var(--b) solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);border-radius:0;padding:0;background:var(--closed);display:grid;place-items:center;font-family:'Minenfeld Ziffern',system-ui,sans-serif;font-weight:900;font-size:calc(var(--s)*.88);line-height:1}
+.cell.o{background:var(--open);border:0}
 .cell.boom{background:var(--red)}
 .cell.wrong{background:light-dark(#ffd8d8,#4a2626)}
-.cell svg{width:62%;height:62%;pointer-events:none}
+.cell svg{width:calc(var(--s)*.62);height:calc(var(--s)*.62);pointer-events:none}
 .n1{color:light-dark(#1e3a8a,#3b82f6)}.n2{color:light-dark(#15803d,#4ade80)}.n3{color:light-dark(#dc2626,#f87171)}.n4{color:light-dark(#7e22ce,#c084fc)}.n5{color:light-dark(#b45309,#fbbf24)}.n6{color:light-dark(#0e7490,#22d3ee)}.n7{color:light-dark(#111111,#f3f4f6)}.n8{color:light-dark(#4b5563,#9ca3af)}
 .sheet{position:absolute;left:0;right:0;top:calc(var(--bar) + 4px);z-index:2;background:var(--btn);border:1px solid var(--line);border-radius:10px;padding:14px;display:none;max-height:calc(100% - var(--bar) - 4px);overflow-y:auto}
 .sheet.show{display:block}
