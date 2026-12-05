@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#eceef1">
 <title>Minenfeld</title>
+<script>
+// the chosen design is set before the first paint, so the page does not flash in the other one
+try{const t=JSON.parse(localStorage.getItem('minenfeld.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -50,13 +54,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .sheet h2{margin:0 0 6px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
 .sheet h2 output{font-weight:400;font-variant-numeric:tabular-nums}
 .sheet h2+*{margin-bottom:12px}
+.sheet>:last-child,.sheet p:last-child{margin-bottom:0}
 #size{width:100%;height:32px;accent-color:var(--ink)}
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;padding:0;margin:0}
 .levels label{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700}
 .levels label small{font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .levels input{margin:0;accent-color:var(--ink);width:18px;height:18px}
 .levels label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.sheet p{margin:0;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.sheet p{margin:0 0 12px;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
 .best{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .best th{text-align:left;font-size:13px;font-weight:400;color:var(--mute);padding:0 0 4px}
 .best td{padding:5px 0;border-top:1px solid var(--line)}
@@ -99,6 +104,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
     <h2>Schwierigkeit</h2>
     <fieldset class="levels" id="levels" aria-label="Schwierigkeit"></fieldset>
     <p id="sizeInfo">Ergibt 9×14 Felder mit 21 Minen.</p>
+    <h2>Design</h2>
+    <fieldset class="levels" id="themes" aria-label="Design">
+      <label><input type="radio" name="theme" value="auto">Auto</label>
+      <label><input type="radio" name="theme" value="light">Hell</label>
+      <label><input type="radio" name="theme" value="dark">Dunkel</label>
+    </fieldset>
   </div>
   <div class="sheet" id="bestSheet">
     <h2>Bestenliste</h2>
@@ -395,6 +406,22 @@ $('levels').addEventListener('change',e=>{
   if(S.status!=='play')newGame();
 });
 
+// design: auto follows the system; the browser bar takes the page colour
+const darkSystem=matchMedia('(prefers-color-scheme: dark)');
+let theme=store.get('minenfeld.theme')||'auto';
+function applyTheme(){
+  if(theme==='auto')delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme=theme;
+  const dark=theme==='dark'||(theme==='auto'&&darkSystem.matches);
+  document.querySelector('meta[name=theme-color]').content=dark?'#16181b':'#eceef1';
+}
+applyTheme();
+darkSystem.addEventListener('change',applyTheme);
+$('themes').addEventListener('change',e=>{
+  theme=e.target.value;store.set('minenfeld.theme',theme);
+  applyTheme();
+});
+
 // best list: one line per field size and mine count, smallest field first
 function renderBest(){
   const best=bestTimes(),now=sizeKey();
@@ -420,6 +447,7 @@ function showPanel(name){
   if(name==='gear'){
     sizeEl.value=cellSize;
     for(const r of document.querySelectorAll('#levels input'))r.checked=+r.value===level;
+    for(const r of document.querySelectorAll('#themes input'))r.checked=r.value===theme;
     sizeInfo();
   }
   if(name==='best')renderBest();
